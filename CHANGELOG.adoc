@@ -2,6 +2,12 @@
 
 == Jakarta EE Example Applications
 
+=== December 4, 2026
+
+* Fixed the issue with the Jakarta Mail application not sending email due to an exception.
+* Add a `name` property in the `microprofile-config.properties` file.
+* Test Jakarta EE 11 demo applications with Payara Micro 7.2026.11 and GlassFish 8.0.5.
+
 === October 15, 2026
 
 * Remove the one instance of a hard-coded password in the Jakarta Mail example demo application.
