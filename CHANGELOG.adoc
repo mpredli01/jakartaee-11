@@ -2,6 +2,10 @@
 
 == Jakarta EE Example Applications
 
+=== December 22, 2026
+
+* Test Jakarta EE 11 demo applications with Payara Micro 7.2026.12.
+
 === December 4, 2026
 
 * Fixed the issue with the Jakarta Mail application not sending email due to an exception.
