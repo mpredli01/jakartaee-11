@@ -19,8 +19,6 @@ import jakarta.mail.Session;
 import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
-// import jakarta.ws.rs.POST;
-// import jakarta.ws.rs.Path;
 import java.util.Date;
 import java.util.Properties;
 
@@ -54,7 +52,7 @@ public class EmailService {
             props.put("mail.smtp.port", 587);
             props.put("mail.smtp.starttls.enable", "true");
             props.put("mail.debug", "true");
-            
+
             final Session session = Session.getInstance(props, new Authenticator() {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
