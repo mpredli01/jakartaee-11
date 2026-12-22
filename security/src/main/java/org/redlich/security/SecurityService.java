@@ -11,11 +11,14 @@
  */
 package org.redlich.security;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 /**
  * <p>SecurityService class.</p>
  *
  * @author mpredli01
  */
+@ApplicationScoped
 public class SecurityService {
 
     /**
@@ -30,6 +33,6 @@ public class SecurityService {
      * @return a {@link java.lang.String} object
      */
     public String message() {
-        return "Hosted on the Payara Platform and serverless Payara Cloud!";
+        return "Hosted on Eclipse GlassFish and Payara Platform!";
         }
     }

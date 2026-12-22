@@ -11,11 +11,14 @@
  */
 package org.redlich.data;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 /**
  * <p>DataService class.</p>
  *
  * @author mpredli01
  */
+@ApplicationScoped
 public class DataService {
 
     /**
@@ -30,6 +33,6 @@ public class DataService {
      * @return a {@link java.lang.String} object
      */
     public String message() {
-        return "Hosted on the Payara Platform and serverless Payara Cloud!";
+        return "Hosted on Eclipse GlassFish and Payara Platform!";
         }
     }

@@ -11,11 +11,14 @@
  */
 package org.redlich.validation;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 /**
  * <p>ValidationService class.</p>
  *
  * @author mpredli01
  */
+@ApplicationScoped
 public class ValidationService {
 
     /**
@@ -30,6 +33,6 @@ public class ValidationService {
      * @return a {@link java.lang.String} object
      */
     public String message() {
-        return "Hosted on the Payara Platform and serverless Payara Cloud!";
+        return "Hosted on Eclipse GlassFish and Payara Platform!";
         }
     }

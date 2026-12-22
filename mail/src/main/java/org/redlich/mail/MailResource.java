@@ -30,6 +30,7 @@ import jakarta.ws.rs.core.MediaType;
 
 import java.util.Properties;
 
+import jakarta.ws.rs.core.StreamingOutput;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 /**
@@ -47,6 +48,10 @@ public class MailResource {
     @Inject
     @ConfigProperty(name = "to")
     String to;
+
+    @Inject
+    @ConfigProperty(name = "name")
+    String name;
 
     @Inject
     @ConfigProperty(name = "from")
@@ -82,21 +87,21 @@ public class MailResource {
         builder.append(this.message);
         builder.append("\n\n");
 
-        // final String to = this.to;
-        // final String from = this.from;
-        // final String username = "mpredli@gmail.com";
-        // final String password = "<password>";
-
         final String host = "smtp.gmail.com";
         final int port = 587;
 
         Properties props = new Properties();
-
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.starttls.required", "true");
         props.put("mail.smtp.host", host);
         props.put("mail.smtp.port", port);
+        props.put("mail.smtp.ssl.trust", host);
 
+        username = System.getenv("GMAIL_USERNAME");
+        password = System.getenv("GMAIL_APP_PASSWORD");
+        System.out.println("username = " + username);
+        System.out.println("password = " + password);
         Authenticator auth = new Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
                 return new PasswordAuthentication(username, password);
@@ -118,10 +123,10 @@ public class MailResource {
         try {
             message.setFrom(new InternetAddress(this.from));
             message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(this.to));
-            message.setSubject("Groovy email");
-            message.setText("Test message");
+            message.setSubject("Jakarta Mail 2.1 Demo Application");
+            message.setText("Hello" + " " + name + ":\n\nGreetings from the Jakarta Mail 2.1 demo application.");
             Transport.send(message);
-            builder.append("Email successfully sent");
+            builder.append("Email successfully dispatched to" + " " + to + "\n\n");
             }
         catch(AuthenticationFailedException exception) {
             builder.append("[EXCEPTION] AuthenticationFailedException:");

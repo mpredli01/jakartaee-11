@@ -11,11 +11,14 @@
  */
 package org.redlich.rest;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 /**
  * <p>RestService class.</p>
  *
  * @author mpredli01
  */
+@ApplicationScoped
 public class RestService {
 
     /**
@@ -30,6 +33,6 @@ public class RestService {
      * @return a {@link java.lang.String} object
      */
     public String message() {
-        return "Hosted on the Payara Platform and serverless Payara Cloud!";
+        return "Hosted on Eclipse GlassFish and Payara Platform!";
         }
     }
